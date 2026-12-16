@@ -5,25 +5,30 @@
 ## Synopsis
 
 Un soir, un mail étrange arrive dans ta boîte : quelqu'un est retenu quelque part et appelle à l'aide. Il a réussi à partager sa position. Tu cliques sur le lien.
-
 L'écran se brouille. Quand tu rouvres les yeux, tu es assis dans une salle d'attente d'un blanc aveuglant. Les chaises sont vides, les fenêtres sont peintes, et l'horloge revient toujours sur la même heure.
-
-Pour t'en sortir, il faudra traverser quatre lieux qui ne devraient pas exister, avant la fin du compte à rebours. Et peut-être comprendre qui t'a fait venir ici.
+Pour t'en sortir, il faudra traverser quatre lieux qui ne devraient pas exister, avant la fin du compte à rebours. Et peut-être comprendre qui t'a fait venir ici et pourquoi.
 
 ## Le principe
 
-Chaque lieu est un dossier, chaque objet est un fichier. Pour avancer, tu fouilles, tu lis, tu déplaces et tu exécutes avec les commandes du terminal. Chaque niveau fait découvrir une nouvelle famille de commandes, et les lieux eux-mêmes (guide affiché, graffitis, notice, borne d'information) te mettent sur la piste sans donner la solution.
+Chaque lieu est un dossier, chaque objet est un fichier. Pour avancer, utilise les commandes du terminal pour :
+- fouiller "ls" et ses variantes
+- lire "cat"
+- te déplacer "cd"
+- bouger des objets "mv"
+- effectuer des copies "cp"
+- et tant d'autres
 
-| Niveau | Lieu | Ce que tu y pratiques |
-| --- | --- | --- |
-| 0 | La salle d'attente | se déplacer, lire, trouver les fichiers cachés : `ls`, `ls -a`, `cd`, `cat`, `./` |
-| 1 | L'ascenseur | trier et filtrer : `ls -l`, `ls -S`, `head`, `grep`, déplacer avec `mv` |
-| 2 | Le couloir | les processus : `ps aux`, `grep`, `kill` |
-| 3 | Le métro | archives, dates et droits : `tar`, `grep`, `ls -lt`, `chmod +x` |
+Chaque niveau fait découvrir de nouvelles commandes, et les lieux eux-mêmes te cachent des incides pour te mettre sur la piste.
+
+| Niveau |       Lieu 	      | 			       Ce que tu y pratiques				  |
+|--------|--------------------|-----------------------------------------------------------------------------------|
+|   0    | La salle d'attente | se déplacer, lire, trouver les fichiers cachés : `ls`, `ls -a`, `cd`, `cat`, `./` |
+|   1    | L'ascenseur	      | trier et filtrer : `ls -l`, `ls -S`, `head`, `grep`, déplacer avec `mv` 	  |
+|   2    | Le couloir	      | les processus : `ps aux`, `grep`, `kill` 					  |
+|   3    | Le métro	      | archives, dates et droits : `tar`, `grep`, `ls -lt`, `chmod +x` 		  |
 
 Une partie dure **30 minutes**. Le temps restant et le lieu où tu te trouves s'affichent en permanence au-dessus de la ligne de commande. Les codes changent à chaque partie.
-
-Il existe **trois fins** : une fin normale, une mauvaise fin… et une vraie fin, pour ceux qui fouillent vraiment partout.
+Il existe **trois fins** : une fin normale, une mauvaise fin… et une vraie fin, pour les plus attentifs.
 
 ## Prérequis
 
@@ -49,11 +54,11 @@ cd error-ping-404/
 - Quand tu réussis un niveau, tu es directement emmené au suivant.
 - `exit` arrête la partie en cours.
 
-| Commande | Effet |
-| --- | --- |
-| `./lancer.sh` | Nouvelle partie (le monde est régénéré à chaque fois) |
+| 	 Commande	   |				      Effet				      |
+|--------------------------|--------------------------------------------------------------------------|
+| `./lancer.sh`            | Nouvelle partie (le monde est régénéré à chaque fois) 		      |
 | `./lancer.sh --niveau 2` | Mode démo : démarre directement au niveau 2, les précédents déjà ouverts |
-| `./reinitialiser.sh` | Efface les niveaux générés et l'état de la partie |
+| `./reinitialiser.sh`	   | Efface les niveaux générés et l'état de la partie			      |
 
 Pendant la partie, le terminal passe en fond noir. Ses couleurs d'origine reviennent à la fin.
 
@@ -81,6 +86,7 @@ Chaque niveau n'est généré qu'une fois le précédent réussi, et les codes s
 
 ## Contexte
 
-Projet réalisé dans le cadre du cours de Passeport Informatique, en 3e année de Télécommunications à l'INSA Lyon. Il s'inspire de *Keep Talking and Nobody Explodes — UNIX version*, utilisé en cours pour découvrir le terminal, et surtout de l'histoire des Backrooms pour la narration.
+Projet réalisé dans le cadre du cours de Passeport Informatique, en 3e année de Télécommunications à l'INSA Lyon.
+Il s'inspire de *Keep Talking and Nobody Explodes — UNIX version*, utilisé en cours pour découvrir le terminal, et surtout de l'histoire des Backrooms pour la narration.
 
 Auteur : Tamatoa BENOIT (assisted by Claude.ai)
