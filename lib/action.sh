@@ -39,7 +39,6 @@ action_porte_service() {
         etat_set niveau 1
         bandeau "NIVEAU 1 · L'ASCENSEUR"
         etat_set aller "$(base_monde)/niveau1_ascenseur"
-        piste "(Tu entres dans l'ascenseur : dossier niveau1_ascenseur/)"
         accueil_niveau 1
     else
         echec "Le clavier bipe. Une étiquette : « Le code est sur votre ticket. »"
@@ -57,7 +56,6 @@ action_porte_coupe_feu() {
         etat_set niveau 2
         bandeau "NIVEAU 2 · LE COULOIR"
         etat_set aller "$(base_monde)/niveau2_couloir"
-        piste "(Tu entres dans le couloir : dossier niveau2_couloir/)"
         accueil_niveau 2
     else
         echec "La poignée ne bouge pas."
@@ -117,7 +115,7 @@ action_ouvrir() {
     local d; d="$(base_monde)/niveau2_couloir"
     echo
     if [ ! -f "$d/porte_metro/cle" ]; then
-        echec "La porte est verrouillée. Il faudrait mettre une clé dans la serrure."
+        echec "La porte est verrouillée. Il faut la clé."
         return
     fi
     succes "La serrure cède."
@@ -126,7 +124,6 @@ action_ouvrir() {
     etat_set niveau 3
     bandeau "NIVEAU 3 · LE MÉTRO"
     etat_set aller "$(base_monde)/niveau3_metro"
-    piste "(Tu descends sur le quai : dossier niveau3_metro/)"
     accueil_niveau 3
 }
 
@@ -155,7 +152,7 @@ action_allumer() {
     local d; d="$(base_monde)/niveau0_salle_attente/guichet/.tablette"
     echo
     if [ ! -f "$d/.batterie" ] && [ ! -f "$d/batterie" ]; then
-        echec "L'écran reste noir. Le compartiment de la batterie est vide."
+        echec "L'écran reste noir."
         return
     fi
     if [ "$(etat_get tablette)" != "1" ]; then

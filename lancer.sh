@@ -83,16 +83,16 @@ intro() {
     glitch
     clear
     pause 2
-    narrer "..."
+    echo
     pause 2
     narrer "Tu ouvres lentement les yeux, et c'est alors que..."
     pause 1
     echo
-    narrer "Tu sens, comme une odeur de produits d'entretien..."
+    narrer "Tu sens, comme une odeur de produits d'entretien."
     pause 1
-    narrer "Tu vois, comme un blanc aveuglant..."
+    narrer "Tu vois, comme un blanc aveuglant."
     pause 1
-    narrer "Tu entends, comme un tic d'horloge..."
+    narrer "Tu entends, comme un tic d'horloge."
     pause 1
     echo
     narrer "Tu regardes autour de toi et tu réalises une chose :"
@@ -103,7 +103,7 @@ intro() {
     narrer "$MARGE    Tu n'es pas en sécurité ici."
     pause 1
     VITESSE=0.2
-    narrer "$MARGE              ${ROUGE}${GRAS}FUIS${RESET} "
+    narrer "$MARGE               ${ROUGE}${GRAS}FUIS${RESET} "
     pause 1
     VITESSE=0.05
 }

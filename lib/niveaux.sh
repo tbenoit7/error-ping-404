@@ -116,7 +116,6 @@ Le compartiment de la batterie est vide.
 Au dos, quelqu'un a gravé à la pointe d'un couteau :
     « Je l'ai laissée là où l'on m'a appelé. »
 Sur la tranche, un bouton d'allumage (./allumer.sh).
-Une fois la batterie dans la tablette, il suffira d'appuyer dessus.
 EOF
     creer_action "$d/guichet/.tablette/allumer.sh" allumer
     creer_action "$d/porte_service.sh" porte_service
@@ -179,18 +178,17 @@ EOF
     creer_action "$d/$habite/porte_coupe_feu.sh" porte_coupe_feu
 
     # La batterie, cachée (fichier caché) à l'étage du numéro appelé
-    echo "Une batterie de tablette. Elle semble encore un peu chargée." > "$d/$(printf 'etage%02d' "$y")/.batterie"
+    echo "Une batterie de tablette. Elle semble encore fonctionnelle." > "$d/$(printf 'etage%02d' "$y")/.batterie"
 
     cat > "$d/regarder_autour.txt" <<EOF
 Une cabine d'ascenseur aux parois en miroir. Une musique d'attente tourne en boucle.
 À chaque étage, le même palier : moquette grise, néon qui grésille, porte coupe-feu.
 
 Vous voyez :
-  - un panneau de 0 à 99, dont deux boutons ont été arrachés    (etage00 … etage99)
+  - un panneau de 0 à 99, dont deux boutons ont été arrachés     (etage00 … etage99)
   - tout en haut, un bouton sans numéro, éteint                  (bouton_sans_numero.sh)
   - une plaque de cuivre vissée au-dessus des boutons            (plaque.txt)
-  - des inscriptions gravées sur le miroir, d'une écriture
-    qui te semble familière                                      (graffitis.txt)
+  - des inscriptions gravées sur le miroir, d'une écriture qui te semble familière                                      (graffitis.txt)
 ${CYAN}→ Pour aller à un étage : cd etage42.  Bloqué ? indices_mode_facile.txt${RESET}
 EOF
     cat > "$d/plaque.txt" <<'EOF'
@@ -282,8 +280,7 @@ EOF
 Dans la valise, rien d'autre qu'une feuille pliée en quatre.
 L'écriture te dit vaguement quelque chose :
 
-  « La télé ne dit la vérité qu'un instant, juste avant la fin.
-    Ce qu'elle dit à ce moment-là allume la tablette du guichet.
+  « La télé ne dit la vérité qu'à la fin.
     Ne pars pas sans l'avoir écoutée jusqu'au bout. »
 EOF
     cat > "$d/regarder_autour.txt" <<EOF
@@ -291,11 +288,11 @@ Un couloir d'hôtel. Moquette bordeaux, appliques jaunâtres, et le bruit de la
 neige télévisée qui remplit tout.
 
 Vous voyez :
-  - les chambres 201 à 299, « Ne pas déranger »           (chambre201 … chambre299)
+  - les chambres 201 à 299, « Ne pas déranger »            (chambre201 … chambre299)
     l'une d'elles a sa porte entrouverte, il en sort un grésillement
-  - une vieille télévision qui ne montre que de la neige  (television.sh)
-  - un coffre mural                                       (coffre.sh)
-  - au bout, une porte MÉTRO avec une serrure             (porte_metro/)
+  - une vieille télévision qui ne montre que de la neige   (television.sh)
+  - un coffre mural                                        (coffre.sh)
+  - au bout, une porte MÉTRO avec une serrure              (porte_metro/)
 ${CYAN}→ Sous la télé semble dépasser une certaine notice… (notice_tv.txt)${RESET}
 EOF
     cat > "$d/notice_tv.txt" <<'EOF'
