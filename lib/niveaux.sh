@@ -185,10 +185,10 @@ Une cabine d'ascenseur aux parois en miroir. Une musique d'attente tourne en bou
 À chaque étage, le même palier : moquette grise, néon qui grésille, porte coupe-feu.
 
 Vous voyez :
-  - un panneau de 0 à 99, dont deux boutons ont été arrachés     (etage00 … etage99)
-  - tout en haut, un bouton sans numéro, éteint                  (bouton_sans_numero.sh)
-  - une plaque de cuivre vissée au-dessus des boutons            (plaque.txt)
-  - des inscriptions gravées sur le miroir, d'une écriture qui te semble familière                                      (graffitis.txt)
+  - un panneau de 0 à 99, dont deux boutons ont été arrachés                       (etage00 … etage99)
+  - tout en haut, un bouton sans numéro, éteint                                    (bouton_sans_numero.sh)
+  - une plaque de cuivre vissée au-dessus des boutons                              (plaque.txt)
+  - des inscriptions gravées sur le miroir, d'une écriture qui te semble familière (graffitis.txt)
 ${CYAN}→ Pour aller à un étage : cd etage42.  Bloqué ? indices_mode_facile.txt${RESET}
 EOF
     cat > "$d/plaque.txt" <<'EOF'
