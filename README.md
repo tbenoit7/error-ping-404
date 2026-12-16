@@ -10,14 +10,17 @@ Pour t'en sortir, il faudra traverser quatre lieux qui ne devraient pas exister,
 
 ## Le principe
 
-Chaque lieu est un dossier, chaque objet est un fichier. Pour avancer, utilise les commandes du terminal pour :
-- fouiller "ls" et ses variantes
-- lire "cat"
-- te déplacer "cd"
-- bouger des objets "mv"
-- et bien d'autres
+Chaque lieu est un dossier, chaque objet est un fichier. Pour avancer, tu utilises les commandes du terminal pour :
 
-Chaque niveau fait découvrir de nouvelles commandes, et les lieux eux-mêmes te cachent des indices pour te mettre sur la piste.
+- **regarder autour de toi** : `ls` et ses variantes (`ls -a` pour ce qui est caché, `ls -l` pour les détails)
+- **lire** un papier, un écran, une inscription : `cat`
+- **te déplacer** d'un lieu à l'autre : `cd`
+- **déplacer des objets** : `mv`
+- **fouiller** un long texte ou retrouver un objet : `grep`, `find`
+- **ouvrir une porte** ou utiliser un objet : `./nom_du_script`
+- et bien d'autres, à découvrir en chemin…
+
+Chaque niveau fait découvrir de nouvelles commandes, et les lieux eux-mêmes cachent des indices pour te mettre sur la piste.
 
 | Niveau | Lieu               | Ce que tu y pratiques                                                             |
 |--------|--------------------|-----------------------------------------------------------------------------------|
