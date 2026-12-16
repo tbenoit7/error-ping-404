@@ -61,7 +61,7 @@ cd error-ping-404/
 | `./lancer.sh`                   | Nouvelle partie (le monde est régénéré à chaque fois)                 |
 | `./lancer.sh --demo`            | Intro accélérée : elle défile en quelques secondes                    |
 | `./lancer.sh --niveau 2`        | Démarre directement au niveau 2, les précédents déjà ouverts (0 à 3)  |
-| `./lancer.sh --demo --niveau 2` | Les deux à la fois, idéal pour une démonstration                      |
+| `./lancer.sh --demo --niveau 2` | Les deux à la fois, idéal pour aller rapidement à un niveau           |
 | `./reinitialiser.sh`            | Efface les niveaux générés et l'état de la partie                     |
 
 Pendant la partie, le terminal passe en fond noir. Ses couleurs d'origine reviennent à la fin.
