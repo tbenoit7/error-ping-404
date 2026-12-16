@@ -4,7 +4,7 @@
 
 ## Synopsis
 
-Un soir, un mail étrange arrive dans ta boîte : quelqu'un est retenu quelque part et appelle à l'aide. Il a réussi à partager sa position. Tu cliques sur le lien. L'écran se brouille.
+Un soir, un mail étrange arrive dans ta boîte : quelqu'un est retenu quelque part et appelle à l'aide. Il a réussi à partager sa position. Tu cliques sur le lien. L'écran se brouille.<br>
 Quand tu rouvres les yeux, tu es assis dans une salle d'attente d'un blanc aveuglant. Les chaises sont vides, les fenêtres sont peintes, et l'horloge revient toujours sur la même heure.
 Pour t'en sortir, il faudra traverser quatre lieux qui ne devraient pas exister, avant la fin du compte à rebours. Et peut-être comprendre qui t'a fait venir ici et pourquoi.
 
