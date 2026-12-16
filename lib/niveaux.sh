@@ -15,29 +15,12 @@ creer_action() {
 }
 
 # ---------------------------------------------------------------- Accueil des niveaux
-# Rappel des réflexes à l'arrivée dans un lieu : accueil_niveau 0|1|2|3|404
+# Rappel des réflexes à l'arrivée dans un lieu : accueil_niveau 0|1|2|3
 accueil_niveau() {
     echo
     case "$1" in
-        0)
-            piste "Pense à tout fouiller. Pour commencer, regarde autour de toi :"
-            piste "ls et cat regarder_autour.txt seront tes premiers repères." ;;
-        1)
-            piste "Nouveau lieu, mêmes réflexes : ls, cat regarder_autour.txt,"
-            piste "et tes lunettes infrarouges (ls -a) partout où tu passes."
-            piste "Ici, certains fichiers pèsent plus lourd que d'autres (ls -l)."
-            mystere "La tablette du guichet n'a pas dit son dernier mot..." ;;
-        2)
-            piste "Mêmes réflexes : ls, cat regarder_autour.txt."
-            piste "Ici, ce qui te bloque n'est pas un fichier : c'est un programme"
-            piste "qui tourne quelque part (ps aux)."
-            mystere "As-tu trouvé ce qui manquait à la tablette ?" ;;
-        3)
-            piste "Mêmes réflexes : ls, cat regarder_autour.txt."
-            piste "La borne d'information connaît la marche à suivre."
-            mystere "Avant de monter dans un train, demande-toi si tu as tout vu." ;;
-        404)
-            mystere "Ici, rien ne s'exécute sans ta permission (chmod +x)." ;;
+        0)   piste "Pour commencer : ls et cat regarder_autour.txt." ;;
+        1|2|3) piste "Mêmes réflexes : ls, ls -a et cat regarder_autour.txt." ;;
     esac
 }
 
@@ -54,26 +37,18 @@ generer_niveau0() {
     mkdir -p "$d/chaises" "$d/fenetres" "$d/guichet/.tablette" "$d/poubelle"
 
     cat > "$d/regarder_autour.txt" <<EOF
+Une salle d'attente silencieuse. Seul le tic-tac de l'horloge brise le silence.
+
 Vous voyez :
+  - des rangées de chaises en plastique, toutes vides         (chaises/)
+  - de grandes fenêtres sur un ciel trop bleu pour être vrai  (fenetres/)
+  - une horloge murale qui fait tic, tac                      (horloge.txt)
+  - un écran d'appel au-dessus d'un guichet désert            (ecran_appel.txt, guichet/)
+  - une poubelle qui déborde près de l'entrée                 (poubelle/)
+  - au fond, une porte de service à code                      (porte_service.sh)
 
-Des rangées de chaises en plastique, toutes vides.
-
-Aux murs, de grandes fenêtres. Derrière, un ciel parfaitement bleu.
-Trop parfait. Ce ne sont pas de vraies fenêtres.
-
-L'horloge murale fait tic, tac.
-
-Au-dessus du guichet, l'écran d'appel affiche un numéro.
-Personne derrière la vitre. Sur la vitre, quelqu'un a écrit au feutre :
-
-    ${ROUGE}${GRAS}TOUT EST COMPTÉ ICI.${RESET}
-
-Au fond, une porte de service, avec un clavier à code.
-
-Une poubelle déborde près de l'entrée.
-
-Au mur, à côté du guichet, un guide est affiché. Les nouveaux patients
-feraient bien de le lire avant toute chose (guide_patient.txt).
+Sur la vitre du guichet, quelqu'un a écrit au feutre : ${ROUGE}${GRAS}TOUT EST COMPTÉ ICI.${RESET}
+${CYAN}→ Au mur, un guide est affiché. Les nouveaux patients feraient bien de le lire (guide_patient.txt)${RESET}
 EOF
     cat > "$d/guide_patient.txt" <<'EOF'
         GUIDE DU PATIENT — SALLE D'ATTENTE
@@ -206,24 +181,17 @@ EOF
     # La batterie, cachée (fichier caché) à l'étage du numéro appelé
     echo "Une batterie de tablette. Elle semble encore un peu chargée." > "$d/$(printf 'etage%02d' "$y")/.batterie"
 
-    cat > "$d/regarder_autour.txt" <<'EOF'
-Une cabine d'ascenseur aux parois en miroir.
-Une musique d'attente tourne en boucle, toujours la même mesure.
-Le panneau compte de 0 à 99, mais deux boutons ont été arrachés,
-laissant des trous noirs.
-Chaque fois que les portes s'ouvrent, c'est le même palier :
-moquette grise, néon qui grésille, porte coupe-feu.
-Tout en haut du panneau, au-dessus du 99, un bouton sans aucun numéro.
-Il ne s'allume pas.
-Une plaque de cuivre est vissée au-dessus des boutons.
-Sur le miroir, des inscriptions ont été gravées. L'écriture te dit vaguement quelque chose.
-On dirait qu'elles ont été laissées pour quelqu'un comme toi (graffitis.txt).
+    cat > "$d/regarder_autour.txt" <<EOF
+Une cabine d'ascenseur aux parois en miroir. Une musique d'attente tourne en boucle.
+À chaque étage, le même palier : moquette grise, néon qui grésille, porte coupe-feu.
 
-(Pour aller à un étage : cd etage42)
-EOF
-    cat > "$d/panneau.txt" <<'EOF'
-Boutons de 0 à 99. Deux ont été arrachés.
-Tout en haut, un bouton sans numéro.
+Vous voyez :
+  - un panneau de 0 à 99, dont deux boutons ont été arrachés    (etage00 … etage99)
+  - tout en haut, un bouton sans numéro, éteint                  (bouton_sans_numero.sh)
+  - une plaque de cuivre vissée au-dessus des boutons            (plaque.txt)
+  - des inscriptions gravées sur le miroir, d'une écriture
+    qui te semble familière                                      (graffitis.txt)
+${CYAN}→ Pour aller à un étage : cd etage42.  Bloqué ? indices_mode_facile.txt${RESET}
 EOF
     cat > "$d/plaque.txt" <<'EOF'
 Une plaque de cuivre, vissée au-dessus des boutons :
@@ -271,14 +239,23 @@ EOF
 generer_etage_404() {
     local d; d="$(base_monde)/niveau1_ascenseur/.etage404"
     mkdir -p "$d"
-    cat > "$d/regarder_autour.txt" <<'EOF'
-Les portes s'ouvrent sur un étage qui n'est pas sur le panneau.
-Pas de moquette. Pas de néon. Juste une chaise orange au milieu du noir,
-et une caméra posée dessus.
-À côté, un fichier : verite.sh. Il refuse de s'ouvrir.
-Peut-être faut-il lui donner le droit de s'exécuter (chmod +x).
+    local sombre=$'\e[2;90m'          # gris très sombre
+    local rouge_sombre=$'\e[38;5;88m' # rouge sombre
+    cat > "$d/regarder_autour.txt" <<EOF
+${GRIS}Rien ne bouge. Rien ne s'ouvre. Rien ne s'exécute.
+
+Pas de moquette. Pas de néon. Peut-être même pas de murs.
+Seulement le noir. Épais. Et au centre, une chaise.
+Sur la chaise, une caméra.${RESET}   ${ROUGE}${GRAS}● REC${RESET}
+
+${sombre}  Tu entends ta respiration.
+      Lente. Régulière.
+          ${RESET}${rouge_sombre}...Ce n'est pas la tienne.${RESET}
+
+${ROUGE}Quelqu'un est déjà venu ici. Il a laissé la chaise tournée vers toi.${RESET}
 EOF
-    creer_action "$d/verite.sh" verite non
+    creer_action "$d/verite.sh" verite non \
+        "# Ce fichier n'attend qu'une chose : qu'on lui donne le droit de s'exécuter."
 }
 
 # ---------------------------------------------------------------- Niveau 2
@@ -309,18 +286,17 @@ L'écriture te dit vaguement quelque chose :
     Ce qu'elle dit à ce moment-là allume la tablette du guichet.
     Ne pars pas sans l'avoir écoutée jusqu'au bout. »
 EOF
-    cat > "$d/regarder_autour.txt" <<'EOF'
-Un couloir d'hôtel. Moquette bordeaux à motifs, appliques murales jaunâtres.
-Les chambres 201 à 299 sont toutes fermées,
-un panneau « Ne pas déranger » sur chaque poignée.
-Dans le petit salon du couloir, une vieille télévision allumée.
-Elle ne montre que de la neige. Le bruit remplit tout.
-Quelque chose brouille le signal.
-À côté, un coffre mural.
-Au bout du couloir, une porte marquée MÉTRO, avec une serrure.
-Sous la télévision, une notice plastifiée est scotchée au meuble.
-Elle explique quoi faire quand l'image est brouillée (notice_tv.txt).
-Une des chambres a sa porte entrouverte. Il en sort un grésillement.
+    cat > "$d/regarder_autour.txt" <<EOF
+Un couloir d'hôtel. Moquette bordeaux, appliques jaunâtres, et le bruit de la
+neige télévisée qui remplit tout.
+
+Vous voyez :
+  - les chambres 201 à 299, « Ne pas déranger »           (chambre201 … chambre299)
+    l'une d'elles a sa porte entrouverte, il en sort un grésillement
+  - une vieille télévision qui ne montre que de la neige  (television.sh)
+  - un coffre mural                                       (coffre.sh)
+  - au bout, une porte MÉTRO avec une serrure             (porte_metro/)
+${CYAN}→ Sous la télé semble dépasser une certaine notice… (notice_tv.txt)${RESET}
 EOF
     cat > "$d/notice_tv.txt" <<'EOF'
         HÔTEL — NOTICE DU TÉLÉVISEUR D'ÉTAGE
@@ -381,15 +357,15 @@ generer_niveau3() {
     bonne_voie="$(alea 1 3)"
     etat_set voie "$(empreinte "voie$bonne_voie")"
 
-    cat > "$d/regarder_autour.txt" <<'EOF'
-Un quai de métro désert, carrelage blanc fissuré.
-Trois rames à l'arrêt sur trois voies, portes ouvertes, aucun conducteur.
-Une seule partira. Le panneau d'affichage devrait dire laquelle.
-Il te faudra un billet. Les seuls billets ici sont dans le bac
-d'objets trouvés (objets_trouves.tar), scellé comme une archive.
-Près des voies, un composteur, et une borne d'information encore allumée.
-Les voyageurs perdus commencent toujours par elle (borne_info.txt).
-Une annonce sonore commence, puis s'arrête au milieu d'un mot.
+    cat > "$d/regarder_autour.txt" <<EOF
+Un quai de métro désert, carrelage blanc fissuré. Une annonce sonore commence…
+puis s'arrête au milieu d'un mot.
+
+Vous voyez :
+  - trois rames à l'arrêt, portes ouvertes ; une seule partira  (voies/)
+  - un bac d'objets trouvés, scellé comme une archive           (objets_trouves.tar)
+  - un composteur en panne
+${CYAN}→ Les voyageurs perdus commencent toujours par la borne d'information (borne_info.txt).${RESET}
 EOF
     cat > "$d/borne_info.txt" <<'EOF'
         RÉSEAU SOUTERRAIN — BORNE D'INFORMATION
@@ -414,6 +390,8 @@ EOF
 
   5. EMBARQUEMENT
      Lancez votre billet en indiquant la voie : ./billet voie
+     ⚠ Attention : présenter un billet qui n'est pas à votre numéro, ou
+       monter dans le mauvais train, est passible d'une amende… de game over !
 
   ⚠ AVIS AUX VOYAGEURS
      Des voyageurs signalent un étage absent des plans, au-dessus du
@@ -422,12 +400,6 @@ EOF
      Le réseau décline toute responsabilité.
 
   Nous vous remercions de votre patience.
-EOF
-    cat > "$d/panneau.txt" <<'EOF'
-—— HORS SERVICE ——
-
-(griffonné au marqueur, en dessous)
-Seul le dernier train arrivé repart. Les autres attendent.
 EOF
     # Trois voies, arrivées à des heures différentes : la plus récente est la bonne
     maintenant="$(date +%s)"

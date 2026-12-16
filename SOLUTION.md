@@ -142,7 +142,7 @@ chmod +x billetC.sh                  # composter le billet
 ./billetC.sh voie2                   # fin normale
 ```
 
-Un mauvais billet est refusé, sans finir la partie. Une mauvaise voie mène à la fin ratée.
+⚠ Au métro, aucune erreur n'est permise : un billet qui n'est pas au numéro du joueur, ou une mauvaise voie, mène directement à la fin ratée.
 
 ---
 
@@ -170,11 +170,17 @@ pwd                                  # .../boucle_18/... : la révélation final
 | Fin | Comment l'obtenir |
 | --- | --- |
 | **Normale** | Le bon billet, sur la bonne voie, au niveau 3 |
-| **Ratée** | Une mauvaise voie au niveau 3, ou le temps écoulé (30 minutes) |
+| **Ratée** | Un mauvais billet ou une mauvaise voie au niveau 3, ou le temps écoulé (30 minutes) |
 | **Secrète** | La tablette, la batterie, le mot de passe, puis le bouton sans numéro et `verite.sh` |
 
 ---
 
 ## Pour une démonstration
 
-`./lancer.sh --niveau 2` démarre directement au couloir, avec les niveaux précédents déjà ouverts : la batterie est encore à l'étage 17 et la tablette dans le guichet. Ça permet de montrer `ps aux` et `kill`, le métro, puis la fin secrète, en quelques minutes.
+| Commande | Effet |
+| --- | --- |
+| `./lancer.sh --demo` | L'intro défile en 2 à 3 secondes au lieu d'une minute |
+| `./lancer.sh --niveau 2` | Démarre directement au couloir, les niveaux précédents déjà ouverts |
+| `./lancer.sh --demo --niveau 2` | Les deux à la fois |
+
+Avec `--niveau 2`, la batterie est encore à l'étage 17 et la tablette dans le guichet : on peut montrer `ps aux` et `kill`, le métro, puis la fin secrète, en quelques minutes.

@@ -134,7 +134,7 @@ action_billet() {
     local lettre="$1" voie="${2:-}"
     echo
     if [ "$(empreinte "$lettre")" != "$(etat_get billet)" ]; then
-        echec "Ce billet n'est pas à ton numéro. Les portes refusent de s'ouvrir."
+        fin_ratee billet
         return
     fi
     if [ -z "$voie" ]; then
@@ -182,16 +182,82 @@ action_bouton() {
     mot="$(demander ">")"
     echo
     if [ "$(normaliser "$mot")" = "verite" ]; then
-        mystere "Le bouton s'allume. L'ascenseur monte, longtemps. Bien plus haut que 99."
-        mystere "Les portes s'ouvrent sur un étage qui n'est pas sur le panneau."
+        montee_404
         generer_etage_404
-        bandeau "NIVEAU ? · ???" "$COUL_MYSTERE"
+        pause 2
+        echo
+        ecrire "$MARGE━━━━━━━━  NIVEAU ? · ???  ━━━━━━━━" "$COUL_MYSTERE"
         etat_set aller "$(base_monde)/niveau1_ascenseur/.etage404"
-        piste "(Tu sors de la cabine : dossier .etage404/)"
-        accueil_niveau 404
+        pause 1
     else
         narrer "Rien ne se passe."
     fi
+}
+
+# La montée vers l'étage secret : un compteur d'étages qui défile, puis se dérègle
+# Un nombre de n chiffres tirés au hasard (le premier n'est jamais 0)
+nombre_hasard() {
+    local n="$1" i r
+    r=$(( 1 + RANDOM % 9 ))
+    for (( i = 1; i < n; i++ )); do r+=$(( RANDOM % 10 )); done
+    printf '%s' "$r"
+}
+
+# Affiche le compteur d'étages sur une seule ligne qui se met à jour
+afficher_etage() {
+    printf '\r\e[K%s%s▲  ÉTAGE %s%s' "$MARGE" "$1" "$2" "$RESET"
+}
+
+# La montée vers l'étage secret : un compteur qui s'emballe, puis redescend sur 404
+montee_404() {
+    local e n i delai couleur
+    # Arc-en-ciel progressif (palette 256 couleurs) : jaune, vert, cyan, bleu, violet, rose, rouge
+    local arc=(226 190 154 118 82 46 47 48 49 50 51 45 39 33 27 21 57 93 129 165 201 200 199 198 197 196)
+    fondu_noir
+    mystere "Le bouton s'allume. Les portes se referment."
+    pause 1
+    narrer "L'ascenseur se met à monter. La musique d'attente s'arrête net."
+    echo
+    for e in 95 96 97 98 99; do
+        afficher_etage "$GRIS" "$e"
+        sleep 0.6
+    done
+    echo
+    pause 0.8
+    narrer "Il n'y a plus de boutons au-dessus du 99. L'ascenseur ne ralentit pas."
+    echo
+    for e in 100 101 102 103 104 105 106; do
+        afficher_etage "$JAUNE" "$e"
+        sleep 0.35
+    done
+    # L'ascenseur s'emballe : de plus en plus de chiffres, de plus en plus vite, toutes les couleurs
+    for (( n = 3; n <= 45; n++ )); do
+        i=$(( (n - 3) * (${#arc[@]} - 1) / 42 ))
+        couleur=$'\e[38;5;'"${arc[i]}"'m'
+        afficher_etage "$couleur" "$(nombre_hasard "$n")"
+        delai=$(( 220 - n * 5 )); (( delai < 20 )) && delai=20
+        sleep "0.$(printf '%03d' "$delai")"
+    done
+    # Puis il redescend, en rouge, de plus en plus lentement
+    for (( n = 44; n >= 3; n -= 2 )); do
+        afficher_etage "$ROUGE" "$(nombre_hasard "$n")"
+        delai=$(( 25 + (44 - n) * 6 ))
+        sleep "0.$(printf '%03d' "$delai")"
+    done
+    for e in "?0?" "4?4" "40?"; do
+        afficher_etage "$ROUGE" "$e"
+        sleep 0.35
+    done
+    afficher_etage "$ROUGE$GRAS" "404"
+    echo
+    printf '\a'
+    pause 1
+    echo
+    narrer "Le néon de la cabine grésille. Puis s'éteint."
+    pause 1.5
+    ecrire "${MARGE}Ding." "$JAUNE"
+    pause 1
+    mystere "Les portes s'ouvrent sur un étage qui n'est pas sur le panneau."
 }
 
 action_verite() {

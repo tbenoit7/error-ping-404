@@ -4,35 +4,38 @@
 # Utilisation :
 #   ./lancer.sh                 partie normale (30 minutes)
 #   ./lancer.sh --niveau 2      démo : niveaux 0 à 2 déjà ouverts, départ au niveau 2
-
+#   ./lancer.sh --demo          intro accélérée (quelques secondes)
+#   Les deux options se combinent : ./lancer.sh --demo --niveau 2
+ 
 DUREE_MINUTES=30
 NIVEAU_DEPART=0
-
+ 
 source "$(dirname "${BASH_SOURCE[0]}")/lib/etat.sh"
 source "$JEU_ROOT/lib/effets.sh"
 source "$JEU_ROOT/lib/niveaux.sh"
 source "$JEU_ROOT/lib/fins.sh"
-
+ 
 while [ $# -gt 0 ]; do
     case "$1" in
         --niveau) NIVEAU_DEPART="$2"; shift ;;
+        --demo)   RAPIDE=1 ;;
         *) echo "Option inconnue : $1"; exit 1 ;;
     esac
     shift
 done
-
+ 
 if ! [[ "$NIVEAU_DEPART" =~ ^[0-3]$ ]]; then
     echo "Le niveau de départ doit être entre 0 et 3."
     exit 1
 fi
-
+ 
 # ---------------------------------------------------------------- Ambiance sombre
 # Fond noir et texte gris clair le temps de la partie, puis couleurs d'origine
 # restaurées (codes OSC 10/11, gérés par la plupart des terminaux Linux).
 ecran_sombre()   { printf '\e]10;#d0d0d0\a\e]11;#0a0a0a\a'; clear; }
 ecran_normal()   { printf '\e]110\a\e]111\a'; }
 trap 'ecran_normal' EXIT
-
+ 
 # ---------------------------------------------------------------- Remise à zéro
 arreter_brouillage
 rm -rf "$JEU_ROOT/niveaux" "$ETAT_DIR"
@@ -43,7 +46,7 @@ etat_set appel 17
 etat_set base "$JEU_ROOT/niveaux"
 etat_set fini 0
 etat_set tablette 0
-
+ 
 # ---------------------------------------------------------------- Intro
 intro() {
     clear
@@ -104,14 +107,14 @@ intro() {
     pause 1
     VITESSE=0.05
 }
-
+ 
 ecran_sombre
 intro
-
+ 
 # ---------------------------------------------------------------- Les niveaux
 generer_jusqua "$JEU_ROOT/niveaux" "$NIVEAU_DEPART"
 etat_set debut "$(date +%s)"
-
+ 
 case "$NIVEAU_DEPART" in
     0) depart="$JEU_ROOT/niveaux/niveau0_salle_attente"; titre="NIVEAU 0 · LA SALLE D'ATTENTE" ;;
     1) depart="$JEU_ROOT/niveaux/niveau1_ascenseur";     titre="NIVEAU 1 · L'ASCENSEUR" ;;
@@ -119,13 +122,15 @@ case "$NIVEAU_DEPART" in
     3) depart="$JEU_ROOT/niveaux/niveau3_metro";   titre="NIVEAU 3 · LE MÉTRO" ;;
 esac
 bandeau "$titre"
-
+ 
+RAPIDE=0
+ 
 # Le shell de jeu : un bash interactif avec son propre prompt et son timer
 ( cd "$depart" && bash --rcfile "$JEU_ROOT/lib/shellrc.sh" -i )
-
+ 
 # ---------------------------------------------------------------- Après la partie
 arreter_brouillage
 echo
-piste "Merci d'avoir joué à Error: Ping 404 ^^"
+piste "Merci d'avoir joué à Error Ping 404."
 echo
 read -r -p "$MARGE$COUL_PISTE[ Appuie sur Entrée pour quitter ]$RESET "

@@ -29,6 +29,10 @@ COUL_MYSTERE="$MAGENTA"
 COUL_DANGER="$ROUGE$GRAS"
 MARGE="  "
 
+# Mode rapide (./lancer.sh --demo) : l'intro défile en quelques secondes.
+# Il ne concerne que lancer.sh : le reste du jeu garde sa vitesse normale.
+RAPIDE=0
+
 # Vitesse de la machine à écrire (secondes par caractère), pour tout le jeu.
 # lancer.sh la modifie seulement pendant l'intro.
 VITESSE=0.03
@@ -37,10 +41,14 @@ VITESSE=0.03
 ecrire() {
     local texte="$1" couleur="${2:-}" i
     printf '%s' "$couleur"
-    for (( i = 0; i < ${#texte}; i++ )); do
-        printf '%s' "${texte:i:1}"
-        sleep "$VITESSE"
-    done
+    if [ "$RAPIDE" = 1 ]; then
+        printf '%s' "$texte"; sleep 0.05
+    else
+        for (( i = 0; i < ${#texte}; i++ )); do
+            printf '%s' "${texte:i:1}"
+            sleep "$VITESSE"
+        done
+    fi
     printf '%s\n' "$RESET"
 }
 
@@ -61,7 +69,7 @@ bandeau() {
 
 # Pause de quelques secondes
 pause() {
-    sleep "$1"
+    if [ "$RAPIDE" = 1 ]; then sleep 0.1; else sleep "$1"; fi
 }
 
 # Écran brouillé : des lignes de parasites décalées, traversées de fragments
@@ -85,10 +93,23 @@ glitch() {
             ligne="${ligne:0:pos}${RESET}${GRAS}${BLANC} $frag ${RESET}${couleurs[RANDOM % 5]}${ligne:pos+${#frag}+2}"
         fi
         printf '%*s%s%s%s\n' "$decalage" '' "${couleurs[RANDOM % 5]}" "$ligne" "$RESET"
-        sleep 0.04
+        [ "$RAPIDE" = 1 ] || sleep 0.04
     done
     printf '\n%s%s  ░▒▓█  ERROR : PING 404  █▓▒░  %s\n' "$MARGE" "$ROUGE$GRAS" "$RESET"
-    sleep 0.6
+    pause 0.6
+}
+
+# Fondu au noir : l'écran se vide ligne par ligne. Contrairement à clear,
+# l'historique n'est pas effacé : il remonte, et reste accessible en défilant.
+fondu_noir() {
+    local i lignes
+    lignes="$(tput lines 2> /dev/null || echo 40)"
+    for (( i = 0; i < lignes; i++ )); do
+        echo
+        [ "$RAPIDE" = 1 ] || sleep 0.02
+    done
+    printf '\e[H'   # curseur en haut de l'écran
+    pause 1
 }
 
 # Neige de télévision pendant ~3 secondes

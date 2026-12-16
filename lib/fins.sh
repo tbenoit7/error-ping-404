@@ -32,6 +32,8 @@ fin_ratee() {
     echo
     [ "$1" = "temps" ] && danger "Le bourdonnement s'arrête. Le silence est pire."
     [ "$1" = "train" ] && narrer "Le train ne démarre pas. Les portes se ferment derrière toi."
+    [ "$1" = "billet" ] && danger "Le composteur rejette ton billet. Ce n'est pas ton numéro."
+    [ "$1" = "billet" ] && narrer "Les néons du quai s'éteignent un à un. Quelque chose approche."
     narrer "Les néons se rallument."
     pause 1
     glitch
@@ -54,7 +56,14 @@ fin_secrete() {
     utilisateur="${USER:-$(whoami)}"
     machine="${HOSTNAME:-$(hostname 2> /dev/null || echo machine)}"
 
+    echo
+    mystere "Tout t'appartient."
+    pause 2
+    echo
+    VITESSE=0.12 danger "Tout t'a toujours appartenu."
+    pause 2
     glitch
+    fondu_noir
     echo
     pause 2
     mystere "lecture : enregistrement_retrouve.mp4"
@@ -118,7 +127,7 @@ fin_revelation() {
     mystere "Tu repenses à l'écran d'appel, la première fois. Il affichait $deja."
     mystere "Tu as cru que c'était ton numéro."
     pause 1
-    danger "Ce n'était pas un numéro. C'était un compte."
+    danger "Ce n'était pas un numéro. C'était un compteur."
     pause 2
     echo
     narrer "$deja fois, tu t'es réveillé dans cette salle."

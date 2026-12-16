@@ -15,17 +15,16 @@ Chaque lieu est un dossier, chaque objet est un fichier. Pour avancer, utilise l
 - lire "cat"
 - te déplacer "cd"
 - bouger des objets "mv"
-- effectuer des copies "cp"
-- et tant d'autres
+- et bien d'autres
 
-Chaque niveau fait découvrir de nouvelles commandes, et les lieux eux-mêmes te cachent des incides pour te mettre sur la piste.
+Chaque niveau fait découvrir de nouvelles commandes, et les lieux eux-mêmes te cachent des indices pour te mettre sur la piste.
 
-| Niveau |       Lieu 	      | 			       Ce que tu y pratiques				  |
+| Niveau | Lieu               | Ce que tu y pratiques                                                             |
 |--------|--------------------|-----------------------------------------------------------------------------------|
 |   0    | La salle d'attente | se déplacer, lire, trouver les fichiers cachés : `ls`, `ls -a`, `cd`, `cat`, `./` |
-|   1    | L'ascenseur	      | trier et filtrer : `ls -l`, `ls -S`, `head`, `grep`, déplacer avec `mv` 	  |
-|   2    | Le couloir	      | les processus : `ps aux`, `grep`, `kill` 					  |
-|   3    | Le métro	      | archives, dates et droits : `tar`, `grep`, `ls -lt`, `chmod +x` 		  |
+|   1    | L'ascenseur        | trier et filtrer : `ls -l`, `ls -S`, `head`, `grep`, déplacer avec `mv`           |
+|   2    | Le couloir         | les processus : `ps aux`, `grep`, `kill`                                          |
+|   3    | Le métro           | archives, dates et droits : `tar`, `grep`, `ls -lt`, `chmod +x`                   |
 
 Une partie dure **30 minutes**. Le temps restant et le lieu où tu te trouves s'affichent en permanence au-dessus de la ligne de commande. Les codes changent à chaque partie.
 Il existe **trois fins** : une fin normale, une mauvaise fin… et une vraie fin, pour les plus attentifs.
@@ -54,11 +53,13 @@ cd error-ping-404/
 - Quand tu réussis un niveau, tu es directement emmené au suivant.
 - `exit` arrête la partie en cours.
 
-| 	 Commande	   |				      Effet				      |
-|--------------------------|--------------------------------------------------------------------------|
-| `./lancer.sh`            | Nouvelle partie (le monde est régénéré à chaque fois) 		      |
-| `./lancer.sh --niveau 2` | Mode démo : démarre directement au niveau 2, les précédents déjà ouverts |
-| `./reinitialiser.sh`	   | Efface les niveaux générés et l'état de la partie			      |
+| Commande                        | Effet                                                                 |
+|---------------------------------|-----------------------------------------------------------------------|
+| `./lancer.sh`                   | Nouvelle partie (le monde est régénéré à chaque fois)                 |
+| `./lancer.sh --demo`            | Intro accélérée : elle défile en quelques secondes                    |
+| `./lancer.sh --niveau 2`        | Démarre directement au niveau 2, les précédents déjà ouverts (0 à 3)  |
+| `./lancer.sh --demo --niveau 2` | Les deux à la fois, idéal pour une démonstration                      |
+| `./reinitialiser.sh`            | Efface les niveaux générés et l'état de la partie                     |
 
 Pendant la partie, le terminal passe en fond noir. Ses couleurs d'origine reviennent à la fin.
 
@@ -72,6 +73,7 @@ Bloqué ? La solution complète, niveau par niveau et fin secrète comprise, se 
 error_ping_404/
 ├── lancer.sh          lancement, intro, shell de jeu
 ├── reinitialiser.sh   remise à zéro
+├── README.md          ce fichier
 ├── SOLUTION.md        solution complète (spoilers)
 └── lib/
     ├── etat.sh        état de la partie, compte à rebours, vérification des codes
