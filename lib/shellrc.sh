@@ -9,6 +9,9 @@ source "$JEU_ROOT/lib/fins.sh"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
+# On garde chaque commande dans l'historique, même répétée : sert à repérer le pwd final
+HISTCONTROL=
+
 # Nom du lieu, déduit du dossier courant
 __jeu_lieu() {
     case "$PWD" in
@@ -21,11 +24,49 @@ __jeu_lieu() {
     esac
 }
 
-# Chemin courant, affiché depuis la racine du jeu (ex. niveaux/niveau0_salle_attente/fenetres)
+# Chemin courant, affiché depuis la racine du jeu (ex. niveaux/niveau0_salle_attente/fenetres).
+# Le dossier boucle_N est volontairement caché : seul pwd montre le vrai chemin.
 __jeu_chemin() {
+    local chemin
     case "$PWD" in
-        "$JEU_ROOT"/*) echo "${PWD#"$JEU_ROOT"/}" ;;
-        *)             echo "$PWD" ;;
+        "$JEU_ROOT"/*) chemin="${PWD#"$JEU_ROOT"/}" ;;
+        *)             chemin="$PWD" ;;
+    esac
+    echo "$chemin" | sed 's|boucle_[0-9]*/||'
+}
+
+# Fin secrète : seul pwd déclenche la révélation finale.
+# Tant que le joueur tape autre chose, les indices deviennent de plus en plus clairs.
+#   revelation=1 : la vidéo vient de se terminer
+#   revelation=2 : on attend le pwd (revel_niveau = nombre d'indices déjà donnés)
+#   revelation=3 : révélation jouée
+__jeu_revelation() {
+    local num cmd niveau
+    read -r num cmd <<< "$(HISTTIMEFORMAT= history 1)"
+    case "$(etat_get revelation)" in
+        1)
+            etat_set revelation 2
+            etat_set revel_niveau 1
+            etat_set revel_num "$num"
+            ;;
+        2)
+            # Pas de nouvelle commande (simple Entrée) : rien à faire
+            [ "$num" = "$(etat_get revel_num)" ] && return
+            etat_set revel_num "$num"
+            if [[ "$cmd" =~ ^[[:space:]]*pwd([[:space:]]|$) ]]; then
+                etat_set revelation 3
+                fin_revelation
+                return
+            fi
+            niveau=$(( $(etat_get revel_niveau) + 1 ))
+            etat_set revel_niveau "$niveau"
+            echo
+            if (( niveau == 2 )); then
+                mystere "...Es-tu bien sûr de savoir où tu te trouves ?"
+            else
+                mystere "...Demande-toi où tu es (pwd)."
+            fi
+            ;;
     esac
 }
 
@@ -38,11 +79,7 @@ __jeu_prompt() {
         etat_set aller ""
         cd "$aller" || true
     fi
-    # Fin secrète : la première commande tapée dans la boucle (le pwd) déclenche la révélation
-    case "$(etat_get revelation)" in
-        1) etat_set revelation 2 ;;
-        2) etat_set revelation 3; fin_revelation ;;
-    esac
+    __jeu_revelation
     # Partie terminée : on quitte le shell de jeu
     if [ "$(etat_get fini)" = "1" ]; then
         echo

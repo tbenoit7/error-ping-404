@@ -224,7 +224,7 @@ montee_404() {
     done
     echo
     pause 0.8
-    narrer "Il n'y a plus de boutons au-dessus du 99. L'ascenseur ne ralentit pas."
+    narrer "Il n'y a plus de boutons au-dessus du 99... et pourtant, l'ascenseur ne ralentit pas."
     echo
     for e in 100 101 102 103 104 105 106; do
         afficher_etage "$JAUNE" "$e"

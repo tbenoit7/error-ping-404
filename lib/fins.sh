@@ -75,10 +75,16 @@ fin_secrete() {
     echo
     pause 1
     narrer "  « Si tu regardes ça, c'est que ça a recommencé."
+    echo
+    pause 1
     narrer "    Le message, c'est moi qui l'ai envoyé. Je n'avais pas le choix."
     narrer "    Il fallait que quelqu'un vienne, et il n'y a que moi qui viens toujours."
+    echo
+    pause 1
     narrer "    Je t'ai laissé la tablette. Je t'ai laissé la batterie."
     narrer "    J'espère que cette fois, tu vas comprendre avant de prendre le train."
+    echo
+    pause 1
     narrer "    Ne réponds pas au prochain message. »"
     echo
     pause 2
@@ -108,11 +114,12 @@ fin_secrete() {
 
     mystere "Tu ouvres les yeux. Une odeur de produits d'entretien, un blanc aveuglant..."
     pause 1
-    echo
-    danger "Tu as déjà vu cette salle. Tape pwd."
+    danger "Tu as déjà vu cette salle."
+    pause 1
+    mystere "...Mais où es-tu vraiment ?"
 }
 
-# Dernière révélation : déclenchée par la première commande tapée dans la boucle (le pwd)
+# Dernière révélation : déclenchée quand le joueur tape pwd dans la boucle
 fin_revelation() {
     local n deja suivant
     n="$(etat_get appel)"
@@ -124,7 +131,7 @@ fin_revelation() {
     echo
     mystere "Le chemin ne ment pas. boucle_$n."
     pause 2
-    mystere "Tu repenses à l'écran d'appel, la première fois. Il affichait $deja."
+    mystere "Tu repenses à l'écran d'appel... Il affichait $deja."
     mystere "Tu as cru que c'était ton numéro."
     pause 1
     danger "Ce n'était pas un numéro. C'était un compteur."
@@ -146,7 +153,7 @@ fin_revelation() {
     pause 2
     echo
     echo "$MARGE${FOND_GRIS} Nouveau message ─────────────────────────────── ${RESET}"
-    echo "${MARGE}À       : ████████@█████"
+    echo "${MARGE}À       : ${ROUGE}${GRAS}${USER:-$(whoami)}@${HOSTNAME:-machine}${RESET}"
     echo "${MARGE}Objet   : Error: Ping 404 (run_away.exe)"
     echo
     VITESSE=0.04
@@ -168,6 +175,9 @@ fin_revelation() {
     mystere "Quelque part, quelqu'un vient d'ouvrir les yeux."
     mystere "Une odeur de produits d'entretien. Un blanc aveuglant. Un tic d'horloge."
     pause 2
+    VITESSE=0.08
+    echo
+    mystere "        Ne réponds pas au prochain message."
     echo
     echo "${COUL_MYSTERE}${GRAS}"
     cat <<'EOF'
@@ -179,9 +189,6 @@ fin_revelation() {
 EOF
     echo "${RESET}"
     echo "$MARGE${COUL_MYSTERE}━━━━━━━━━━━━━━  FIN SECRÈTE  ━━━━━━━━━━━━━━${RESET}"
-    echo
-    VITESSE=0.08
-    mystere "        Ne réponds pas au prochain message."
     echo
     terminer_partie
 }

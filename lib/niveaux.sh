@@ -28,8 +28,8 @@ accueil_niveau() {
 generer_niveau0() {
     local base="$1" d="$1/niveau0_salle_attente"
     local n f h appel i nb_fenetres speciale
-    n="$(alea 6 15)"            # nombre de chaises
-    f="$(alea 1 9)"             # chiffre caché derrière une fausse fenêtre
+    n="$(etat_get appel)"       # nombre de chaises = numéro appelé (une par itération passée)
+    f="$(alea 5 9)"             # chiffre caché derrière une fausse fenêtre
     h="$(etat_get heure)"       # heure du lancement
     appel="$(etat_get appel)"   # numéro appelé (17)
     etat_set code0 "$(empreinte "$(( n + f + h ))$appel")"
@@ -83,7 +83,7 @@ EOF
     echo "Tic. Tac. Les aiguilles tournent, mais reviennent toujours sur $h h." > "$d/horloge.txt"
 
     for (( i = 1; i <= n; i++ )); do
-        echo "Une chaise vide. Encore tiède." > "$d/chaises/$(printf 'chaise%02d' "$i")"
+        echo "Une chaise vide. Tu as l'étrange impression de t'y être déjà assis." > "$d/chaises/$(printf 'chaise%02d' "$i")"
     done
     echo "(1/3) ...compte les chaises qui t'attendent..." > "$d/chaises/.indice1"
 
